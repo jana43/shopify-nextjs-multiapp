@@ -6,9 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:seed": "node --env-file=.env.local db/seed.mjs"
   },
   "dependencies": {
+    "@shopify/shopify-api": "^13.1.0",
+    "mongoose": "^9.7.3",
     "next": "16.2.10",
     "react": "19.2.4",
     "react-dom": "19.2.4"
