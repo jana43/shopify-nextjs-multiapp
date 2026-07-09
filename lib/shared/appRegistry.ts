@@ -26,7 +26,7 @@ export interface AppCell {
   callbackPath: string;
   /** Where the merchant lands after auth completes. */
   appHome: string;
-  /** Persists the offline session to this app's `<app>-shops` collection. */
+  /** Persists the online session to this app's `<app>-shops` collection. */
   storeSession: (session: Session) => Promise<void>;
 }
 

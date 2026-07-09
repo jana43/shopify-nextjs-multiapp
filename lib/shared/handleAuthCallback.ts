@@ -1,9 +1,9 @@
 import type { AppCell } from "./appRegistry";
 
 /**
- * Complete the OAuth callback for an app cell: exchange the code for a token,
- * persist the session, and redirect to the embedded app home. Shared by the
- * catch-all API router.
+ * Complete the OAuth callback for an app cell: exchange the code for an online
+ * (expiring, per-user) token, persist the session, and redirect to the embedded
+ * app home. Shared by the catch-all API router.
  */
 export async function handleAuthCallback(
   cell: AppCell,
@@ -15,7 +15,7 @@ export async function handleAuthCallback(
       rawRequest: request,
     });
 
-    // Persist the offline session (access token, scope, etc.) for later API calls.
+    // Persist the online session (per-user access token, expiry, onlineAccessInfo).
     await cell.storeSession(session);
 
     const host = new URL(request.url).searchParams.get("host") ?? "";

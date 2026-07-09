@@ -19,10 +19,12 @@ export async function beginAuth(
   }
 
   // With the web-api adapter, `begin` returns a redirect Response ready to send.
+  // `isOnline: true` requests an online (per-user) access token that expires
+  // (~24h) and carries `onlineAccessInfo`, rather than a long-lived offline token.
   return cell.shopify.auth.begin({
     shop: sanitizedShop,
     callbackPath: cell.callbackPath,
-    isOnline: false,
+    isOnline: true,
     rawRequest: request,
   });
 }
